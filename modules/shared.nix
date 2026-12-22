@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 {
   nixpkgs.config.allowUnfree = true;
   nix = {
@@ -13,21 +13,24 @@
     };
   };
 
-  boot.kernelParams = [ "drm_kms_helper.poll=1" ];
-  boot.kernel.sysctl = {
-    "vm.swappiness" = 30;
-  };
-  boot.loader = {
-    systemd-boot.enable = true;
-    timeout = 3;
-    efi.canTouchEfiVariables = true;
+  boot = {
+    kernelParams = [ "drm_kms_helper.poll=1" ];
+    kernel.sysctl = {
+      "vm.swappiness" = 30;
+    };
+    kernelPackages = pkgs.linuxPackages_latest;
+
+    loader.systemd-boot.enable = lib.mkForce false;
+    lanzaboote = {
+      enable = true;
+      pkiBundle = "/var/lib/sbctl";
+    };
   };
 
   documentation = {
     nixos.enable = false;
-    man.cache.enable = false;
+    man.cache.enable = true;
   };
-  system.stateVersion = "26.05";
   networking.networkmanager.enable = true;
   services.pipewire = {
     enable = true;
@@ -55,11 +58,6 @@
   };
 
   hardware.i2c.enable = true;
-
-  security.sudo.extraConfig = ''
-    Defaults pwfeedback
-    Defaults insults
-  '';
 
   systemd.services = {
     "sleep.target".enable = false;

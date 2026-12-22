@@ -1,8 +1,5 @@
-{ inputs, unstable, ... }:
+{ unstable, ... }:
 {
-  imports = [
-    (inputs.nixpkgs-unstable + /nixos/modules/services/hardware/watt.nix)
-  ];
   services.watt = {
     enable = true;
     package = unstable.watt;

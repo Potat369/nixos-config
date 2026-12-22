@@ -9,12 +9,12 @@
   environment.systemPackages = with pkgs; [
     wezterm
     prismlauncher
-    godot
-    lutris
+    obsidian
     #libreoffice-qt6-fresh
-    inputs.zen-browser.packages.${system}.default
-    unstable.discord
+    inputs.helium.packages.${system}.default
+    discord
     aseprite
+    sbctl
 
     # Hyprland
     hypridle
@@ -26,7 +26,6 @@
     wiremix
     wl-clipboard
     cloudflared
-    inputs.stormy.packages.${system}.default
     runapp
     libnotify
     unzip
@@ -108,7 +107,7 @@
       enable = true;
       defaultEditor = true;
       extraPackages = with pkgs; [
-        inputs.treesitter.packages.${system}.cli
+        tree-sitter
         nil
         nixfmt
         emmylua-ls
@@ -132,8 +131,6 @@
     };
     hyprland = {
       enable = true;
-      package = unstable.hyprland;
-      portalPackage = unstable.xdg-desktop-portal-hyprland;
       withUWSM = true;
     };
     nano.enable = false;
